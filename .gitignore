@@ -1,0 +1,29 @@
+# Dependensi
+node_modules
+
+# Hasil build Next.js
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment — JANGAN pernah commit nilai aslinya
+.env
+.env.local
+.env.*.local
+
+# Log & berkas sementara
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode
+.idea
+
+# Deploy
+.vercel

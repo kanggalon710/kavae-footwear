@@ -1,0 +1,19 @@
+{
+  "name": "Kavae Footwear — Sepatu & Sandal Kulit Asli Garut",
+  "short_name": "Kavae",
+  "description": "Sepatu dan sandal kulit buatan pengrajin Sukaregang, Garut. Ukuran dijamin pas, bayar QRIS/COD, status pesanan lewat WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A101C",
+  "theme_color": "#0A101C",
+  "lang": "id",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

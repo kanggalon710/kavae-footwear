@@ -1,6 +1,7 @@
 import React from "react";
 import { TOKO, alamatMapsQuery } from "@/lib/toko";
 import { KATALOG_AWAL, formatRupiah } from "@/lib/catalog";
+import { jsonLd } from "@/lib/json-ld";
 
 /**
  * Data terstruktur schema.org supaya Google memahami ini toko sepatu lokal
@@ -107,7 +108,7 @@ export function StructuredData() {
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(data) }}
         />
       ))}
     </>

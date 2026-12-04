@@ -173,7 +173,7 @@ export function LoginForm({ next }: { next: string }) {
           </form>
 
           <p className="mono mt-6 border-t border-line pt-4 text-[10px] leading-relaxed tracking-wider text-ink-3">
-            Lupa kata sandi? Atur ulang lewat variabel <span className="text-ink">KAVAE_ADMIN_PASSWORD</span>{' '}
+            Lupa kata sandi? Atur ulang lewat variabel <span className="text-ink">KAVAE_ADMIN_PASSWORD_HASH</span>{' '}
             di server. Halaman ini hanya untuk pengelola toko, bukan pembeli.
           </p>
         </motion.div>

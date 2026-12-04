@@ -165,7 +165,7 @@ export function SettingsPanel({ catatanKeamanan }: { catatanKeamanan?: React.Rea
         <dl className="divide-y divide-line">
           <BarisData k="Cara masuk" v="Username + kata sandi di /masuk" />
           <BarisData k="Masa sesi" v="12 jam, lalu diminta masuk lagi" />
-          <BarisData k="Ganti kredensial" v="Variabel KAVAE_ADMIN_USER & KAVAE_ADMIN_PASSWORD di server" />
+          <BarisData k="Ganti kredensial" v="Variabel KAVAE_ADMIN_USER & KAVAE_ADMIN_PASSWORD_HASH di server" />
         </dl>
         <div className="border-t border-line bg-surface px-5 py-4">
           <p className="text-[13px] leading-relaxed text-ink-2">

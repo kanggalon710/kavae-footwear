@@ -9,12 +9,12 @@ masih dikerjakan manual. Jujur apa adanya supaya tidak ada kejutan setelah rilis
 
 ### 1a. Kunci panel admin (paling penting)
 
-Panel `/kelola` masih memakai sandi bawaan yang tertulis di dokumentasi. Atur di
+Panel `/kelola` tidak punya sandi bawaan: login tertutup sampai env berikut diatur di
 server (Vercel → Settings → Environment Variables):
 
 ```bash
 KAVAE_AUTH_SECRET="<acak minimal 32 karakter>"
-KAVAE_ADMIN_PASSWORD="<sandi kamu>"
+KAVAE_ADMIN_PASSWORD_HASH="<keluaran: echo -n SANDI | node scripts/hash-password.mjs>"
 KAVAE_ADMIN_USER="admin"          # opsional
 ```
 

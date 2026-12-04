@@ -35,7 +35,7 @@ bagaimana sesinya dijaga — dari yang sudah jalan sekarang sampai target penuh.
 - **Middleware** (`src/middleware.ts`) menjaga `/kelola/**`; tanpa sesi valid,
   dialihkan ke `/masuk?next=…` lalu kembali otomatis setelah login.
 - **Logout** dari bilah admin di setiap halaman kelola.
-- Kredensial dari environment: `KAVAE_ADMIN_USER`, `KAVAE_ADMIN_PASSWORD`,
+- Kredensial dari environment: `KAVAE_ADMIN_USER`, `KAVAE_ADMIN_PASSWORD_HASH` (scrypt),
   `KAVAE_AUTH_SECRET` (lihat `.env.example`).
 
 Endpoint:
@@ -107,13 +107,12 @@ cookie di-set → kembali ke `/kelola`.
 ## 8. Keamanan
 
 - Cookie `httpOnly` + `sameSite=lax` + `secure` di produksi.
-- Kata sandi dibanding **panjang-tetap** (`samaAman`) untuk kurangi timing leak.
+- Kata sandi disimpan sebagai hash scrypt dan dibanding dengan `timingSafeEqual`; login dibatasi 5 gagal per 15 menit per IP (dan global).
 - `next` divalidasi harus diawali `/kelola` (cegah open-redirect).
 - Sesi kedaluwarsa 12 jam (bisa disetel).
 - **Wajib produksi:** ganti `KAVAE_AUTH_SECRET` (acak ≥32 char) dan
-  `KAVAE_ADMIN_PASSWORD`. Jangan pakai default.
-- Rencana: hash kata sandi (bcrypt/argon2) di DB, rate-limit login & OTP,
-  rotasi sesi, daftar & pencabutan sesi aktif.
+  `KAVAE_ADMIN_PASSWORD_HASH`. Tidak ada nilai bawaan; login tertutup bila belum diatur.
+- Rencana: kata sandi di DB, rate-limit OTP, rotasi sesi, daftar & pencabutan sesi aktif.
 
 ## 9. Peta jalan implementasi
 

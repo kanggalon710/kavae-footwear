@@ -17,9 +17,10 @@ npm run dev
 
 Buka http://localhost:4321
 
-Untuk masuk ke panel kelola, pakai kredensial bawaan `admin` / `kavae-admin`
-(hanya berlaku saat pengembangan — di produksi login diblokir sampai
-`KAVAE_ADMIN_PASSWORD` diatur sendiri).
+Panel kelola tidak punya kredensial bawaan. Login ditutup sampai
+`KAVAE_AUTH_SECRET` (minimal 32 karakter) dan `KAVAE_ADMIN_PASSWORD_HASH` diatur
+di `.env.local`. Buat hash dengan:
+`echo -n "SANDI-ANDA" | node scripts/hash-password.mjs`.
 
 ```bash
 cp .env.example .env.local   # lalu isi sesuai kebutuhan
